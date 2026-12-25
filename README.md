@@ -32,6 +32,6 @@ Hisoblar va natijalar Supabase'da saqlanadi. Ishga tushirishdan oldin bir marta:
 
 1. **Jadvalni yarating:** Supabase Dashboard → **SQL Editor** → New query → `supabase/schema.sql` faylini to'liq qo'yib **Run** bosing.
 2. **Email tasdiqlashni o'chiring:** Dashboard → **Authentication** → **Sign In / Providers** → **Email** → **Confirm email** ni o'chirib, **Save** bosing.
-3. **Admin hisobini darhol yarating:** ilovada kirish ekranidagi logotipni 5 marta bosing (yoki manzilga `#admin` qo'shing), login `yursinaliyev`, parol `123123`. Birinchi kirishda admin hisobi avtomatik yaratiladi.
+3. **Admin hisobini darhol yarating:** ilovada kirish ekranidagi logotipni 5 marta bosing (yoki manzilga `#admin` qo'shing), login `yursinaliyev`, parol `9090`. Birinchi kirishda admin hisobi avtomatik yaratiladi.
 
 Boshqa Supabase loyihasiga ulash uchun `.env.example` ni `.env` ga nusxalab, qiymatlarni o'zgartiring.

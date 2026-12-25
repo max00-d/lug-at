@@ -14,10 +14,10 @@ export const supabase = createClient(URL, KEY, {
 export const ADMIN_USER = 'yursinaliyev'
 export const ADMIN_EMAIL = 'yursinaliyev@lugat-admin.app'
 export const adminPassword = (pass) => `lugat-admin-${pass}`
-// Admin paroli (123123) kodda ochiq yozilmagan — faqat xeshi. Admin hisobi faqat shu parol bilan yaratiladi.
-export const ADMIN_HASH = '86f3165e'
-// Eski parol (9090) bilan yaratilgan admin hisobi birinchi kirishda yangi parolga o'tkaziladi
-export const ADMIN_OLD_PASSWORD = adminPassword('9090')
+// Admin paroli (9090) kodda ochiq yozilmagan — faqat xeshi. Admin hisobi faqat shu parol bilan yaratiladi.
+export const ADMIN_HASH = '3e2e2a46'
+// Oldingi parol (123123) bilan yaratilgan admin hisobi birinchi kirishda yangi parolga o'tkaziladi
+export const ADMIN_OLD_PASSWORD = adminPassword('123123')
 
 // Foydalanuvchilar nik + parol bilan kiradi. Supabase email talab qilgani uchun
 // nikdan ichki email yasaymiz (foydalanuvchi uni ko'rmaydi, xat yuborilmaydi — email tasdiqlash o'chiq).
