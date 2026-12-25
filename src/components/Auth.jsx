@@ -8,7 +8,7 @@ import { Avatar, Icon, Logo } from './ui'
 import PinPad from './PinPad'
 import { AdminLogin } from './Admin'
 import { LangSelect } from './Flag'
-import { NICK_RE, normNick, PIN_LENGTH } from '../supabase'
+import { NICK_RE, normNick, PIN_LENGTH, ADMIN_USER } from '../supabase'
 
 const MAX_FAILS = 5
 const LOCK_SECONDS = 30
@@ -16,7 +16,7 @@ const isAdminHash = () => window.location.hash === '#admin'
 const avatarOf = (name) => ({ name, color: pastel(normNick(name)) || PROFILE_COLORS[0] })
 
 export default function Auth() {
-  const { login, register, nickExists, t, state, update } = useApp()
+  const { login, register, nickExists, adminLogin, t, state, update } = useApp()
   // view: signin | pin | new | admin
   const [view, setView] = useState(() => {
     if (isAdminHash()) return 'admin'
@@ -109,7 +109,7 @@ export default function Auth() {
           )}
 
           {view === 'signin' && <SignIn t={t} onNick={onNick} onNew={() => setView('new')} initial={nick} />}
-          {view === 'pin' && <LoginPin nick={nick} login={login} t={t} onBack={toSignIn} />}
+          {view === 'pin' && <LoginPin nick={nick} login={login} adminLogin={adminLogin} t={t} onBack={toSignIn} />}
           {view === 'new' && <Register t={t} register={register} nickExists={nickExists} uiLang={state.uiLang} onSignIn={toSignIn} />}
           {view === 'admin' && <AdminLogin onBack={toSignIn} />}
         </div>
@@ -153,7 +153,7 @@ function SignIn({ t, onNick, onNew, initial }) {
 }
 
 // 2-qadam: 4 xonali kod (5 marta xato — 30 soniya kutish)
-function LoginPin({ nick, login, t, onBack }) {
+function LoginPin({ nick, login, adminLogin, t, onBack }) {
   const [fails, setFails] = useState(0)
   const [msg, setMsg] = useState('')
   const [lockedUntil, setLockedUntil] = useState(0)
@@ -174,8 +174,11 @@ function LoginPin({ nick, login, t, onBack }) {
   }, [locked, lockedUntil])
 
   const onComplete = async (pin) => {
-    const res = await login(nick, pin)
+    // Admin niki + kodi kiritilsa — to'g'ridan-to'g'ri admin panelga
+    const isAdminNick = normNick(nick) === ADMIN_USER
+    const res = isAdminNick ? await adminLogin(nick, pin) : await login(nick, pin)
     if (res.ok) return true
+    if (res.error === 'wrongCreds') res.error = 'errInvalidLogin'
     // Noto'g'ri kod emas, boshqa xato (blok, internet, sozlama) — sababini ko'rsatamiz
     if (res.error !== 'errInvalidLogin') {
       setMsg(t(res.error))
